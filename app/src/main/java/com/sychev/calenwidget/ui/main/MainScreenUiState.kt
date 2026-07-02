@@ -1,6 +1,6 @@
 package com.sychev.calenwidget.ui.main
 
-import com.sychev.calenwidget.CalendarInfo
+import com.sychev.calenwidget.model.CalendarInfo
 
 data class WidgetParams(
     val fontSize: Int,

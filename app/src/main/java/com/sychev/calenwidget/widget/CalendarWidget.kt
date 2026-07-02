@@ -5,7 +5,6 @@ import android.content.Context
 import android.content.Intent
 import android.provider.CalendarContract
 import android.text.format.DateFormat
-import android.util.Log
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
@@ -35,15 +34,15 @@ import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
-import com.sychev.calenwidget.ui.main.MainActivity
+import com.sychev.calenwidget.model.CalendarEvent
+import com.sychev.calenwidget.repository.CalendarRepository
+import com.sychev.calenwidget.repository.PreferenceRepository
 import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
 import dagger.hilt.components.SingletonComponent
 import java.text.SimpleDateFormat
 import java.util.Date
-import java.util.Locale
-import javax.inject.Inject
 
 const val LOG = "Widget"
 
@@ -56,24 +55,28 @@ private sealed interface WidgetListItem {
 @InstallIn(SingletonComponent::class)
 private interface CalendarWidgetEntryPoint {
     fun calendarRepository(): CalendarRepository
+    fun preferenceRepository(): PreferenceRepository
 }
 
 class CalendarWidget : GlanceAppWidget() {
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
-        val widgetPrefs = WidgetPrefs(context)
         val calendarRepository = EntryPointAccessors.fromApplication(
             context.applicationContext,
             CalendarWidgetEntryPoint::class.java
         ).calendarRepository()
+        val preferenceRepository = EntryPointAccessors.fromApplication(
+            context.applicationContext,
+            CalendarWidgetEntryPoint::class.java
+        ).preferenceRepository()
         val visibleCalendarIds = calendarRepository.getCalendars().map { it.id }.toSet()
         val events = calendarRepository.getEvents()
             .filter { it.calendarId in visibleCalendarIds }
             .take(CalendarRepository.MAX_EVENTS_COUNT)
-        val bgAlpha = widgetPrefs.getBackgroundAlpha()
-        val bgColorArgb = widgetPrefs.getBackgroundColor()
-        val textColorArgb = widgetPrefs.getTextColor()
-        val fontSize = widgetPrefs.getFontSize()
+        val bgAlpha = preferenceRepository.getBackgroundAlpha()
+        val bgColorArgb = preferenceRepository.getBackgroundColor()
+        val textColorArgb = preferenceRepository.getTextColor()
+        val fontSize = preferenceRepository.getFontSize()
         provideContent {
             WidgetContent(events, bgAlpha, bgColorArgb, textColorArgb, fontSize)
         }

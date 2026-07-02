@@ -24,3 +24,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "calenwidget"
 include(":app")
+include(":data")
+include(":domain")

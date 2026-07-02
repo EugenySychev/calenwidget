@@ -1,4 +1,4 @@
-package com.sychev.calenwidget
+package com.sychev.calenwidget.model
 
 import java.util.Date
 

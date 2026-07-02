@@ -4,9 +4,9 @@ import android.content.Context
 import androidx.glance.appwidget.updateAll
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.sychev.calenwidget.CalendarRepository
+import com.sychev.calenwidget.repository.CalendarRepository
 import com.sychev.calenwidget.CalendarWidget
-import com.sychev.calenwidget.WidgetPrefs
+import com.sychev.calenwidget.repository.PreferenceRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -17,10 +17,10 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-internal class MainActivityViewModel @Inject constructor(
+internal class MainScreenViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val calendarRepository: CalendarRepository,
-    private val widgetPrefs: WidgetPrefs,
+    private val preferenceRepository: PreferenceRepository,
 ) : ViewModel(){
     private val _uiState = MutableStateFlow(MainActivityUiState())
     val uiState: StateFlow<MainActivityUiState> = _uiState.asStateFlow()
@@ -29,25 +29,25 @@ internal class MainActivityViewModel @Inject constructor(
         fetchData()
     }
 
-    fun onActions(action: MainActivityActions) {
+    fun onActions(action: MainScreenActions) {
         when (action) {
-            is MainActivityActions.UpdateFontSize -> {
-                widgetPrefs.setFontSize(context, action.fontSize)
+            is MainScreenActions.UpdateFontSize -> {
+                preferenceRepository.setFontSize(action.fontSize)
                 fetchData()
             }
-            is MainActivityActions.UpdateBackgroundAlpha -> {
-                widgetPrefs.setBackgroundAlpha(context, action.alpha)
+            is MainScreenActions.UpdateBackgroundAlpha -> {
+                preferenceRepository.setBackgroundAlpha(action.alpha)
                 fetchData()
             }
-            is MainActivityActions.CalendarClicked -> {
+            is MainScreenActions.CalendarClicked -> {
 
             }
-            is MainActivityActions.UpdateBackgroundColor -> {
-                widgetPrefs.setBackgroundColor(context, action.colorArgb)
+            is MainScreenActions.UpdateBackgroundColor -> {
+                preferenceRepository.setBackgroundColor(action.colorArgb)
                 fetchData()
             }
-            is MainActivityActions.UpdateTextColor -> {
-                widgetPrefs.setTextColor(context, action.colorArgb)
+            is MainScreenActions.UpdateTextColor -> {
+                preferenceRepository.setTextColor(action.colorArgb)
                 fetchData()
             }
         }
@@ -83,12 +83,12 @@ internal class MainActivityViewModel @Inject constructor(
         _uiState.update { state ->
             state.copy(
                 widgetParams = WidgetParams(
-                    fontSize = widgetPrefs.getFontSize(),
-                    bgAlpha = widgetPrefs.getBackgroundAlpha(),
-                    bgColorArgb = widgetPrefs.getBackgroundColor(),
-                    textColorArgb = widgetPrefs.getTextColor(),
+                    fontSize = preferenceRepository.getFontSize(),
+                    bgAlpha = preferenceRepository.getBackgroundAlpha(),
+                    bgColorArgb = preferenceRepository.getBackgroundColor(),
+                    textColorArgb = preferenceRepository.getTextColor(),
                 ),
-                calendars = widgetPrefs.getSelectedCalendars(),
+                calendars = preferenceRepository.getSelectedCalendars(),
             )
         }
     }

@@ -3,19 +3,21 @@ package com.sychev.calenwidget
 import android.content.ContentUris
 import android.content.Context
 import android.provider.CalendarContract
+import com.sychev.calenwidget.model.CalendarEvent
+import com.sychev.calenwidget.model.CalendarInfo
+import com.sychev.calenwidget.repository.CalendarRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.util.Calendar
 import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
-class CalendarRepository @Inject constructor(@ApplicationContext private val context: Context) {
+class CalendarRepositoryImpl @Inject constructor(
+    @ApplicationContext
+    private val context: Context,
+) : CalendarRepository {
 
-    companion object {
-        const val MAX_EVENTS_COUNT = 10
-    }
-
-    private val FETCH_LIMIT = MAX_EVENTS_COUNT * 5
+    private val FETCH_LIMIT = CalendarRepository.MAX_EVENTS_COUNT * 5
     private val PROJECTION = arrayOf(
         CalendarContract.Instances.EVENT_ID,
         CalendarContract.Instances.TITLE,
@@ -32,7 +34,7 @@ class CalendarRepository @Inject constructor(@ApplicationContext private val con
         CalendarContract.Calendars.CALENDAR_COLOR
     )
 
-    fun getCalendars(): Set<CalendarInfo> {
+    override fun getCalendars(): Set<CalendarInfo> {
         val calendars = mutableSetOf<CalendarInfo>()
         val cursor = context.contentResolver.query(
             CalendarContract.Calendars.CONTENT_URI,
@@ -54,7 +56,7 @@ class CalendarRepository @Inject constructor(@ApplicationContext private val con
         return calendars
     }
 
-    fun getEvents(): List<CalendarEvent> {
+    override fun getEvents(): List<CalendarEvent> {
         val cal = Calendar.getInstance().apply {
             set(Calendar.HOUR_OF_DAY, 0)
             set(Calendar.MINUTE, 0)
