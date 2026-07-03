@@ -13,4 +13,8 @@
     <string name="allow_access">Разрешить доступ</string>
     <string name="select_calendars">Выбранные календари</string>
     <string name="calendar_alpha">Прозрачность фона календаря: %d%%</string>
+    <string name="preview_event_1">10:00 - Встреча команды Sync</string>
+    <string name="preview_event_2">14:30 - Время для концентрации</string>
+    <string name="preview_event_3">11:00 - 21:00 - Время для развития</string>
+    <string name="preview_event_4">13:22 - 14:22 - Время для пьянства</string>
 </resources>

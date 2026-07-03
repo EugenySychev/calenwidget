@@ -12,5 +12,6 @@
     android:updatePeriodMillis="600000"
     android:description="@string/widget_description"
     android:previewImage="@drawable/widget_preview"
+    android:previewLayout="@layout/widget_preview"
     android:widgetCategory="home_screen"
     android:initialLayout="@layout/glance_default_loading_layout" />
