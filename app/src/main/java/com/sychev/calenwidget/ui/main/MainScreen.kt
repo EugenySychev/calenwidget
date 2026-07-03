@@ -22,11 +22,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -49,7 +49,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.hilt.navigation.compose.hiltViewModel
-import com.sychev.calenwidget.CalendarWidgetReceiver
+import com.sychev.calenwidget.widget.CalendarWidgetReceiver
 import com.sychev.calenwidget.R
 import com.sychev.calenwidget.model.CalendarInfo
 import kotlin.math.roundToInt
@@ -66,7 +66,8 @@ internal fun MainScreen(
         modifier = Modifier
             .fillMaxSize()
             .padding(innerPadding)
-            .padding(24.dp),
+            .padding(dimensionResource(R.dimen.main_screen_padding))
+            .verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -131,23 +132,82 @@ private fun CalendarList(
     calendars: List<CalendarInfo>,
     onActions: (MainScreenActions) -> Unit,
 ) {
-    val lazyListState = rememberLazyListState()
-    LazyColumn(
+    var isExpanded by remember { mutableStateOf(false) }
+    Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(24.dp),
-        state = lazyListState,
+            .padding(vertical = dimensionResource(R.dimen.calendars_padding)),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        items(
-            items = calendars,
-            key = { item -> item.id }
-        ) { item ->
+        val titleStyle = MaterialTheme.typography.titleMedium
+        val iconSize = with(LocalDensity.current) { titleStyle.fontSize.toDp() }
+        Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
-                text = item.displayName
+                text = stringResource(R.string.select_calendars),
+                style = titleStyle,
+            )
+            Spacer(modifier = Modifier.width(16.dp))
+            Icon(
+                painter = painterResource(
+                    id = if (isExpanded) {
+                        R.drawable.up_arrow
+                    } else {
+                        R.drawable.down_arrow
+                    },
+                ),
+                contentDescription = null,
+                modifier = Modifier
+                    .size(iconSize)
+                    .clickable {
+                        isExpanded = !isExpanded
+                    },
             )
         }
+        Spacer(modifier = Modifier.height(16.dp))
+        AnimatedVisibility(
+            visible = isExpanded,
+            enter = expandVertically(),
+            exit = shrinkVertically(),
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(24.dp),
+            ) {
+                calendars.forEach { item ->
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable{
+                                onActions(MainScreenActions.CalendarClicked(item.id))
+                            }
+                            .padding(dimensionResource(R.dimen.calendar_padding)),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Text(
+                            modifier = Modifier
+                                .padding(start = dimensionResource(R.dimen.calendar_padding))
+                                .weight(1f),
+                            text = item.displayName
+                        )
+                        Box(
+                            modifier = Modifier
+                                .size(20.dp)
+                                .background( Color(item.color), CircleShape),
+                        )
+                        Checkbox(
+                            checked = item.isSelected,
+                            onCheckedChange = {
+                                onActions(MainScreenActions.CalendarClicked(item.id))
+                            }
+                        )
+                    }
+                }
+            }
+        }
     }
-
 }
 
 @Composable
@@ -272,6 +332,21 @@ private fun WidgetSettings(
                     steps = fontSizesSteps.toInt(),
                     onValueChange = {
                         onActions(MainScreenActions.UpdateFontSize((it * 100).toInt()))
+                    },
+                    modifier = Modifier.fillMaxWidth()
+                )
+                Spacer(modifier = Modifier.height(16.dp))
+                Text(
+                    text = stringResource(
+                        R.string.calendar_alpha,
+                        (widgetParams.calendarColorAlpha * 100).roundToInt(),
+                    ),
+                    modifier = Modifier.fillMaxWidth()
+                )
+                Slider(
+                    value = widgetParams.calendarColorAlpha,
+                    onValueChange = {
+                        onActions(MainScreenActions.UpdateCalendarBackgroundAlpha(it))
                     },
                     modifier = Modifier.fillMaxWidth()
                 )

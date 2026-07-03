@@ -14,6 +14,8 @@ interface PreferenceRepository {
 
     fun getFontSize(): Int
     fun setFontSize(size: Int)
+    fun getCalendarColorAlpha(): Float
+    fun setCalendarColorAlpha(alpha: Float)
 
     fun getTextColor(): Int
     fun setTextColor(colorArgb: Int)

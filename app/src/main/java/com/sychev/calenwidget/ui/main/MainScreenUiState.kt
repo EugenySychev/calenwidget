@@ -7,6 +7,7 @@ data class WidgetParams(
     val bgColorArgb: Int,
     val bgAlpha: Float,
     val textColorArgb: Int,
+    val calendarColorAlpha: Float,
 )
 
 internal data class MainActivityUiState(
@@ -16,5 +17,6 @@ internal data class MainActivityUiState(
         bgAlpha = 0.5f,
         bgColorArgb = 0,
         textColorArgb = 0,
+        calendarColorAlpha = 0.5f,
     ),
 )

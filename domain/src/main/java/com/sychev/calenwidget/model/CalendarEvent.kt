@@ -10,5 +10,5 @@ data class CalendarEvent(
     val endTime: Long,
     val allDay: Boolean,
     val calendarColor: Int,
-    val calendarId: Long
+    val calendarId: Long,
 )

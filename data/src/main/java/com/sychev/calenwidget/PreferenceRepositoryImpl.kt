@@ -5,6 +5,7 @@ import androidx.core.content.edit
 import com.sychev.calenwidget.model.CalendarInfo
 import com.sychev.calenwidget.repository.PreferenceRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.flow.Flow
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import javax.inject.Inject
@@ -15,9 +16,11 @@ private const val KEY_TEXT_COLOR = "text_color"
 private const val KEY_FONT_SIZE = "font_size"
 private const val KEY_SELECTED_CALENDARS = "selected_calendars"
 private const val KEY_BG_COLOR = "bg_color"
+private const val KEY_CALENDAR_COLOR_ALPHA = "calendar_color_alpha"
 
 class PreferenceRepositoryImpl @Inject constructor(
-    @ApplicationContext private val context: Context,
+    @ApplicationContext
+    private val context: Context,
 ) : PreferenceRepository {
     override fun getBackgroundAlpha(): Float =
         context
@@ -42,6 +45,19 @@ class PreferenceRepositoryImpl @Inject constructor(
             .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
             .edit {
                 putInt(KEY_FONT_SIZE, size)
+            }
+    }
+
+    override fun getCalendarColorAlpha(): Float =
+        context
+            .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            .getFloat(KEY_CALENDAR_COLOR_ALPHA, 1f )
+
+    override fun setCalendarColorAlpha(alpha: Float) {
+        context
+            .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            .edit {
+                putFloat(KEY_CALENDAR_COLOR_ALPHA, alpha)
             }
     }
     override fun getTextColor(): Int =

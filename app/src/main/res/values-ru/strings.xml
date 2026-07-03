@@ -11,4 +11,6 @@
     <string name="text_color_label">Цвет текста:</string>
     <string name="calendar_permission_required">Для работы виджета необходим доступ к календарю.</string>
     <string name="allow_access">Разрешить доступ</string>
+    <string name="select_calendars">Выбранные календари</string>
+    <string name="calendar_alpha">Прозрачность фона календаря: %d%%</string>
 </resources>

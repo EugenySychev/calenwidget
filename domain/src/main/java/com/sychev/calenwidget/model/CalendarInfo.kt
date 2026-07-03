@@ -8,5 +8,5 @@ data class CalendarInfo(
     val displayName: String,
     val accountName: String,
     val color: Int,
-    val selected: Boolean = true,
+    val isSelected: Boolean = true,
 )

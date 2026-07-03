@@ -5,8 +5,8 @@ import androidx.glance.appwidget.updateAll
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.sychev.calenwidget.repository.CalendarRepository
-import com.sychev.calenwidget.CalendarWidget
 import com.sychev.calenwidget.repository.PreferenceRepository
+import com.sychev.calenwidget.widget.CalendarWidget
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -18,7 +18,8 @@ import javax.inject.Inject
 
 @HiltViewModel
 internal class MainScreenViewModel @Inject constructor(
-    @ApplicationContext private val context: Context,
+    @ApplicationContext
+    private val context: Context,
     private val calendarRepository: CalendarRepository,
     private val preferenceRepository: PreferenceRepository,
 ) : ViewModel(){
@@ -35,12 +36,24 @@ internal class MainScreenViewModel @Inject constructor(
                 preferenceRepository.setFontSize(action.fontSize)
                 fetchData()
             }
+            is MainScreenActions.UpdateCalendarBackgroundAlpha -> {
+                preferenceRepository.setCalendarColorAlpha(action.alpha)
+                fetchData()
+            }
             is MainScreenActions.UpdateBackgroundAlpha -> {
                 preferenceRepository.setBackgroundAlpha(action.alpha)
                 fetchData()
             }
             is MainScreenActions.CalendarClicked -> {
-
+                val calendars = uiState.value.calendars.map {
+                    if (it.id == action.calendarId) {
+                        it.copy(isSelected = !it.isSelected)
+                    } else {
+                        it
+                    }
+                }
+                preferenceRepository.setSelectedCalendars(calendars)
+                fetchData()
             }
             is MainScreenActions.UpdateBackgroundColor -> {
                 preferenceRepository.setBackgroundColor(action.colorArgb)
@@ -62,9 +75,9 @@ internal class MainScreenViewModel @Inject constructor(
         val calendars = calendarRepository.getCalendars().map { calendarInfo ->
             val selected = uiState.value.calendars
                 .find{ it.id == calendarInfo.id }
-                ?.selected ?: true
+                ?.isSelected ?: true
             calendarInfo.copy(
-                selected = selected,
+                isSelected = selected,
             )
         }
         _uiState.update {
@@ -87,6 +100,7 @@ internal class MainScreenViewModel @Inject constructor(
                     bgAlpha = preferenceRepository.getBackgroundAlpha(),
                     bgColorArgb = preferenceRepository.getBackgroundColor(),
                     textColorArgb = preferenceRepository.getTextColor(),
+                    calendarColorAlpha = preferenceRepository.getCalendarColorAlpha(),
                 ),
                 calendars = preferenceRepository.getSelectedCalendars(),
             )

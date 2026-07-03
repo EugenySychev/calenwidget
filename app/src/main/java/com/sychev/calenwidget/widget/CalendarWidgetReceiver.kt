@@ -1,4 +1,4 @@
-package com.sychev.calenwidget
+package com.sychev.calenwidget.widget
 
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
