@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.provider.CalendarContract
 import android.text.format.DateFormat
+import android.util.Log
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
@@ -72,6 +73,7 @@ class CalendarWidget : GlanceAppWidget() {
             context.applicationContext,
             CalendarWidgetEntryPoint::class.java
         ).preferenceRepository()
+        val itemsCount = preferenceRepository.getItemsCount()
 
         val visibleCalendarIds = preferenceRepository.getSelectedCalendars()
             .filter { it.isSelected }
@@ -80,7 +82,7 @@ class CalendarWidget : GlanceAppWidget() {
         val calendars = calendarRepository.getCalendars()
         val events = calendarRepository.getEvents()
             .filter { it.calendarId in visibleCalendarIds }
-            .take(CalendarRepository.MAX_EVENTS_COUNT)
+            .take(itemsCount)
             .map {
                 it.copy(
                     calendarColor = calendars.find { calendar ->
@@ -94,6 +96,7 @@ class CalendarWidget : GlanceAppWidget() {
         val textColorArgb = preferenceRepository.getTextColor()
         val fontSize = preferenceRepository.getFontSize()
         val calendarColorAlpha = preferenceRepository.getCalendarColorAlpha()
+        Log.d("CalendarWidget", "Widget config: $fontSize, $bgColorArgb, $textColorArgb")
         provideContent {
             WidgetContent(events, bgAlpha, bgColorArgb, textColorArgb, fontSize, calendarColorAlpha)
         }
@@ -120,9 +123,7 @@ private fun WidgetContent(
     calendarColorAlpha: Float,
 ) {
     val context = LocalContext.current
-    val textColor = object : ColorProvider {
-        override fun getColor(context: Context): Color = Color(textColorArgb)
-    }
+    val textColor = ColorProvider(Color(textColorArgb))
     val bgColor = Color(bgColorArgb).copy(alpha = 1 - bgAlpha)
 
     Box(modifier = GlanceModifier.fillMaxSize().background(bgColor)) {
@@ -190,10 +191,6 @@ private fun WidgetContent(
 
 @Composable
 private fun DateGroupHeader(date: Date, textColor: ColorProvider, fontSize: Int) {
-    val context = LocalContext.current
-    val openAppIntent = Intent(context, MainActivity::class.java)
-        .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
-
     Text(
         text = DateFormat.format("d MMM, EEE", date).toString(),
         style = TextStyle(
@@ -203,7 +200,7 @@ private fun DateGroupHeader(date: Date, textColor: ColorProvider, fontSize: Int)
         ),
         modifier = GlanceModifier
             .padding(top = 6.dp, bottom = 2.dp)
-            .clickable(actionStartActivity(openAppIntent))
+            .clickable(actionRunCallback<UpdateWidgetAction>())
     )
 }
 

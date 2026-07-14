@@ -151,9 +151,9 @@ private fun CalendarList(
             Icon(
                 painter = painterResource(
                     id = if (isExpanded) {
-                        R.drawable.up_arrow
+                        R.drawable.outline_keyboard_arrow_up_24
                     } else {
-                        R.drawable.down_arrow
+                        R.drawable.baseline_keyboard_arrow_down_24
                     },
                 ),
                 contentDescription = null,
@@ -235,6 +235,8 @@ private fun WidgetSettings(
     val fontSizesRange = 0.10f..0.36f
     val fontSizesSteps = (fontSizesRange.endInclusive - fontSizesRange.start) / 0.02f
 
+    val itemsCountRange = 0.10f..1f
+    val itemsCountSteps = (itemsCountRange.endInclusive - itemsCountRange.start) / 0.02f
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -253,9 +255,9 @@ private fun WidgetSettings(
             Icon(
                 painter = painterResource(
                     id = if (isExpanded) {
-                        R.drawable.up_arrow
+                        R.drawable.outline_keyboard_arrow_up_24
                     } else {
-                        R.drawable.down_arrow
+                        R.drawable.baseline_keyboard_arrow_down_24
                     },
                 ),
                 contentDescription = null,
@@ -378,6 +380,20 @@ private fun WidgetSettings(
                         )
                     }
                 }
+                Spacer(modifier = Modifier.height(16.dp))
+                Text(
+                    text = stringResource(R.string.show_items_count, widgetParams.itemsCount),
+                    modifier = Modifier.fillMaxWidth()
+                )
+                Slider(
+                    value = widgetParams.itemsCount.toFloat() / 100,
+                    valueRange = itemsCountRange,
+                    steps = itemsCountSteps.toInt(),
+                    onValueChange = {
+                        onActions(MainScreenActions.UpdateItemsCount((it * 100).toInt()))
+                    },
+                    modifier = Modifier.fillMaxWidth()
+                )
             }
         }
     }

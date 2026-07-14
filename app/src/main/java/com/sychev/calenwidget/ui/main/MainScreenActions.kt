@@ -7,4 +7,5 @@ sealed class MainScreenActions {
     data class UpdateCalendarBackgroundAlpha(val alpha: Float) : MainScreenActions()
     data class UpdateBackgroundColor(val colorArgb: Int) : MainScreenActions()
     data class UpdateTextColor(val colorArgb: Int) : MainScreenActions()
+    data class UpdateItemsCount(val count: Int) : MainScreenActions()
 }

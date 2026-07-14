@@ -15,6 +15,7 @@
     <string name="calendar_alpha">Прозрачность фона календаря: %d%%</string>
     <string name="preview_event_1">10:00 - Встреча команды Sync</string>
     <string name="preview_event_2">14:30 - Время для концентрации</string>
-    <string name="preview_event_3">11:00 - 21:00 - Время для развития</string>
-    <string name="preview_event_4">13:22 - 14:22 - Время для пьянства</string>
+    <string name="preview_event_3">11:00 – 21:00 - Время для развития</string>
+    <string name="preview_event_4">13:22 – 14:22 - Время для пьянства</string>
+    <string name="show_items_count">Количество элементов списка: %d</string>
 </resources>

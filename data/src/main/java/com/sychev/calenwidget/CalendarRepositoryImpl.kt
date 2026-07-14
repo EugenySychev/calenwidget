@@ -11,13 +11,14 @@ import java.util.Calendar
 import javax.inject.Inject
 import javax.inject.Singleton
 
+private const val FETCH_LIMIT = 100
+
 @Singleton
 class CalendarRepositoryImpl @Inject constructor(
     @ApplicationContext
     private val context: Context,
 ) : CalendarRepository {
 
-    private val FETCH_LIMIT = CalendarRepository.MAX_EVENTS_COUNT * 5
     private val PROJECTION = arrayOf(
         CalendarContract.Instances.EVENT_ID,
         CalendarContract.Instances.TITLE,

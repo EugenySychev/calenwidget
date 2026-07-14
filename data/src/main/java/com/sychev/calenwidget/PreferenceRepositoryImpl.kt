@@ -17,6 +17,7 @@ private const val KEY_FONT_SIZE = "font_size"
 private const val KEY_SELECTED_CALENDARS = "selected_calendars"
 private const val KEY_BG_COLOR = "bg_color"
 private const val KEY_CALENDAR_COLOR_ALPHA = "calendar_color_alpha"
+private const val KEY_ITEMS_COUNT = "items_count"
 
 class PreferenceRepositoryImpl @Inject constructor(
     @ApplicationContext
@@ -96,6 +97,20 @@ class PreferenceRepositoryImpl @Inject constructor(
             .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
             .edit {
                 putString(KEY_SELECTED_CALENDARS, Json.encodeToString(calendars))
+            }
+    }
+
+    override fun getItemsCount(): Int {
+        return context
+            .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            .getInt(KEY_ITEMS_COUNT, 10)
+    }
+
+    override fun setItemsCount(count: Int) {
+        context
+            .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            .edit {
+                putInt(KEY_ITEMS_COUNT, count)
             }
     }
 }

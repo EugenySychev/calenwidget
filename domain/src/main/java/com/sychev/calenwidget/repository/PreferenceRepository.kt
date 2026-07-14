@@ -25,4 +25,6 @@ interface PreferenceRepository {
 
     fun getSelectedCalendars(): List<CalendarInfo>
     fun setSelectedCalendars(calendars: List<CalendarInfo>)
+    fun getItemsCount(): Int
+    fun setItemsCount(count: Int)
 }

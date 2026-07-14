@@ -63,6 +63,10 @@ internal class MainScreenViewModel @Inject constructor(
                 preferenceRepository.setTextColor(action.colorArgb)
                 fetchData()
             }
+            is MainScreenActions.UpdateItemsCount -> {
+                preferenceRepository.setItemsCount(action.count)
+                fetchData()
+            }
         }
     }
     private fun fetchData() {
@@ -101,6 +105,7 @@ internal class MainScreenViewModel @Inject constructor(
                     bgColorArgb = preferenceRepository.getBackgroundColor(),
                     textColorArgb = preferenceRepository.getTextColor(),
                     calendarColorAlpha = preferenceRepository.getCalendarColorAlpha(),
+                    itemsCount = preferenceRepository.getItemsCount(),
                 ),
                 calendars = preferenceRepository.getSelectedCalendars(),
             )

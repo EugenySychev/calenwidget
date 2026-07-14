@@ -16,6 +16,7 @@
     <string name="calendar_alpha">Calendar background opacity: %d%%</string>
     <string name="preview_event_1">10:00 - Team Sync</string>
     <string name="preview_event_2">14:30 - Focus Time</string>
-    <string name="preview_event_3">11:00 - 21:00 - Team Building</string>
-    <string name="preview_event_4">13:22 - 14:22 - Team Drinking</string>
+    <string name="preview_event_3">11:00 – 21:00 - Team Building</string>
+    <string name="preview_event_4">13:22 – 14:22 - Team Drinking</string>
+    <string name="show_items_count">Items count shown: %d</string>
 </resources>
