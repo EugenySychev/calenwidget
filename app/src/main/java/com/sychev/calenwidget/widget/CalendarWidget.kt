@@ -19,12 +19,14 @@ import androidx.glance.LocalContext
 import androidx.glance.action.ActionParameters
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
+import androidx.glance.appwidget.GlanceAppWidgetManager
 import androidx.glance.appwidget.action.ActionCallback
 import androidx.glance.appwidget.action.actionRunCallback
 import androidx.glance.appwidget.action.actionStartActivity
 import androidx.glance.appwidget.lazy.LazyColumn
 import androidx.glance.appwidget.lazy.items
 import androidx.glance.appwidget.provideContent
+import androidx.glance.appwidget.state.updateAppWidgetState
 import androidx.glance.appwidget.updateAll
 import androidx.glance.background
 import androidx.glance.layout.Alignment
@@ -110,6 +112,16 @@ class UpdateWidgetAction : ActionCallback {
         parameters: ActionParameters
     ) {
         CalendarWidget().updateAll(context)
+        val manager = GlanceAppWidgetManager(context)
+        val glanceIds = manager.getGlanceIds(CalendarWidget::class.java)
+
+        glanceIds.forEach { glanceId ->
+            updateAppWidgetState(
+                context, glanceId,
+                updateState = {}
+            )
+            CalendarWidget().update(context, glanceId)
+        }
     }
 }
 

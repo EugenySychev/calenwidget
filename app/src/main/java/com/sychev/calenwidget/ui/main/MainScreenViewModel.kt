@@ -1,6 +1,9 @@
 package com.sychev.calenwidget.ui.main
 
 import android.content.Context
+import android.util.Log
+import androidx.glance.appwidget.GlanceAppWidgetManager
+import androidx.glance.appwidget.state.updateAppWidgetState
 import androidx.glance.appwidget.updateAll
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -90,11 +93,6 @@ internal class MainScreenViewModel @Inject constructor(
             )
         }
     }
-    private fun updateAppWidget() {
-        viewModelScope.launch {
-            CalendarWidget().updateAll(context)
-        }
-    }
 
     private fun updateWidgetUiState() {
         _uiState.update { state ->
@@ -109,6 +107,23 @@ internal class MainScreenViewModel @Inject constructor(
                 ),
                 calendars = preferenceRepository.getSelectedCalendars(),
             )
+        }
+    }
+
+    private fun updateAppWidget() {
+        viewModelScope.launch {
+            val manager = GlanceAppWidgetManager(context)
+            val glanceIds = manager.getGlanceIds(CalendarWidget::class.java)
+
+            glanceIds.forEach { glanceId ->
+                updateAppWidgetState(
+                    context, glanceId,
+                    updateState = {
+                        Log.d("LOG", "Widget updated!!!")
+                    }
+                )
+                CalendarWidget().update(context, glanceId)
+            }
         }
     }
 }

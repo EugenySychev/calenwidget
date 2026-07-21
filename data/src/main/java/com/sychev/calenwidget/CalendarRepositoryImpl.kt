@@ -8,6 +8,7 @@ import com.sychev.calenwidget.model.CalendarInfo
 import com.sychev.calenwidget.repository.CalendarRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.util.Calendar
+import java.util.TimeZone
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -65,6 +66,13 @@ class CalendarRepositoryImpl @Inject constructor(
             set(Calendar.MILLISECOND, 0)
         }
         val startOfDay = cal.timeInMillis
+        // All-day events are stored as UTC midnight of their calendar date, regardless of
+        // the device's time zone, so their begin/end don't align with local startOfDay.
+        // Compute the same calendar date's UTC-midnight boundary to filter them correctly.
+        val allDayStartOfDay = Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {
+            set(cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), cal.get(Calendar.DAY_OF_MONTH), 0, 0, 0)
+            set(Calendar.MILLISECOND, 0)
+        }.timeInMillis
         cal.apply {
             add(Calendar.YEAR, 1)
             set(Calendar.HOUR_OF_DAY, 23)
@@ -90,9 +98,10 @@ class CalendarRepositoryImpl @Inject constructor(
                 val begin = it.getLong(2)
                 val end = it.getLong(3)
                 val allDay = it.getInt(4) == 1
+                if (allDay && begin < allDayStartOfDay) continue
                 val color = it.getInt(5)
                 val calendarId = it.getLong(6)
-                val date = Calendar.getInstance().run {
+                val date = Calendar.getInstance(if (allDay) TimeZone.getTimeZone("UTC") else TimeZone.getDefault()).run {
                     timeInMillis = begin
                     set(Calendar.HOUR_OF_DAY, 0)
                     set(Calendar.MINUTE, 0)

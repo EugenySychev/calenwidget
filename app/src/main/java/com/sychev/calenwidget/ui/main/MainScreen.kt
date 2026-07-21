@@ -3,6 +3,7 @@ package com.sychev.calenwidget.ui.main
 import android.Manifest
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
+import android.content.Context
 import androidx.activity.result.ActivityResultLauncher
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
@@ -47,11 +48,14 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.glance.appwidget.GlanceAppWidgetManager
+import androidx.glance.appwidget.state.updateAppWidgetState
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.sychev.calenwidget.widget.CalendarWidgetReceiver
 import com.sychev.calenwidget.R
 import com.sychev.calenwidget.model.CalendarInfo
+import com.sychev.calenwidget.widget.CalendarWidget
 import kotlin.math.roundToInt
 
 @Composable
@@ -142,7 +146,13 @@ private fun CalendarList(
     ) {
         val titleStyle = MaterialTheme.typography.titleMedium
         val iconSize = with(LocalDensity.current) { titleStyle.fontSize.toDp() }
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        Row(
+            modifier = Modifier
+                .clickable {
+                    isExpanded = !isExpanded
+                },
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
             Text(
                 text = stringResource(R.string.select_calendars),
                 style = titleStyle,
@@ -246,7 +256,13 @@ private fun WidgetSettings(
     ) {
         val titleStyle = MaterialTheme.typography.titleMedium
         val iconSize = with(LocalDensity.current) { titleStyle.fontSize.toDp() }
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        Row(
+            modifier = Modifier
+                .clickable {
+                    isExpanded = !isExpanded
+                },
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
             Text(
                 text = stringResource(R.string.widget_settings),
                 style = titleStyle,
@@ -262,10 +278,7 @@ private fun WidgetSettings(
                 ),
                 contentDescription = null,
                 modifier = Modifier
-                    .size(iconSize)
-                    .clickable {
-                        isExpanded = !isExpanded
-                    },
+                    .size(iconSize),
             )
         }
         Spacer(modifier = Modifier.height(16.dp))
