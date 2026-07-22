@@ -19,4 +19,5 @@
     <string name="preview_event_3">11:00 – 21:00 - Team Building</string>
     <string name="preview_event_4">13:22 – 14:22 - Team Drinking</string>
     <string name="show_items_count">Items count shown: %d</string>
+    <string name="widget_pinned">Widget pinned!</string>
 </resources>

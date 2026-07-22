@@ -4,6 +4,7 @@ import android.Manifest
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Context
+import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
@@ -417,4 +418,5 @@ private fun pinWidget(context: android.content.Context) {
     if (!appWidgetManager.isRequestPinAppWidgetSupported) return
     val provider = ComponentName(context, CalendarWidgetReceiver::class.java)
     appWidgetManager.requestPinAppWidget(provider, null, null)
+    Toast.makeText(context, R.string.widget_pinned, Toast.LENGTH_LONG).show()
 }
