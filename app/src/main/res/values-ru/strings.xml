@@ -18,4 +18,7 @@
     <string name="preview_event_3">11:00 – 21:00 - Время для развития</string>
     <string name="preview_event_4">13:22 – 14:22 - Время для пьянства</string>
     <string name="show_items_count">Количество элементов списка: %d</string>
+    <string name="widget_pinned">Виджет закреплен!</string>
+    <string name="add_event_button">Добавить событие</string>
+    <string name="show_add_button">Показать кнопку "+"</string>
 </resources>

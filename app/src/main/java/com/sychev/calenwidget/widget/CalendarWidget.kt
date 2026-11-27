@@ -6,7 +6,9 @@ import android.content.Intent
 import android.provider.CalendarContract
 import android.text.format.DateFormat
 import android.util.Log
+import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -98,9 +100,18 @@ class CalendarWidget : GlanceAppWidget() {
         val textColorArgb = preferenceRepository.getTextColor()
         val fontSize = preferenceRepository.getFontSize()
         val calendarColorAlpha = preferenceRepository.getCalendarColorAlpha()
+        val showAddButton = preferenceRepository.getShowAddButton()
         Log.d("CalendarWidget", "Widget config: $fontSize, $bgColorArgb, $textColorArgb")
         provideContent {
-            WidgetContent(events, bgAlpha, bgColorArgb, textColorArgb, fontSize, calendarColorAlpha)
+            WidgetContent(
+                events = events,
+                bgAlpha = bgAlpha,
+                bgColorArgb = bgColorArgb,
+                textColorArgb = textColorArgb,
+                fontSize = fontSize,
+                calendarColorAlpha = calendarColorAlpha,
+                showAddButton = showAddButton,
+            )
         }
     }
 }
@@ -133,6 +144,7 @@ private fun WidgetContent(
     textColorArgb: Int,
     fontSize: Int,
     calendarColorAlpha: Float,
+    showAddButton: Boolean,
 ) {
     val context = LocalContext.current
     val textColor = ColorProvider(Color(textColorArgb))
@@ -194,9 +206,26 @@ private fun WidgetContent(
                 contentDescription = context.getString(R.string.widget_settings),
                 colorFilter = ColorFilter.tint(textColor),
                 modifier = GlanceModifier
-                    .size(20.dp)
+                    .size(28.dp)
+                    .padding(end = 12.dp)
                     .clickable(actionStartActivity(openSettingsIntent)),
             )
+        }
+
+        if (showAddButton) {
+            Box(
+                modifier = GlanceModifier.fillMaxSize().padding(12.dp),
+                contentAlignment = Alignment.BottomEnd,
+            ) {
+                Image(
+                    provider = ImageProvider(R.drawable.ic_add),
+                    contentDescription = context.getString(R.string.add_event_button),
+                    colorFilter = ColorFilter.tint(textColor),
+                    modifier = GlanceModifier
+                        .size(40.dp)
+                        .clickable(actionRunCallback<AddEventAction>()),
+                )
+            }
         }
     }
 }

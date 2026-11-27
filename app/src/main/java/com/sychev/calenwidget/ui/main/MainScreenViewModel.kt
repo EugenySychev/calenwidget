@@ -70,6 +70,10 @@ internal class MainScreenViewModel @Inject constructor(
                 preferenceRepository.setItemsCount(action.count)
                 fetchData()
             }
+            is MainScreenActions.UpdateShowAddButton -> {
+                preferenceRepository.setShowAddButton(action.l)
+                fetchData()
+            }
         }
     }
     private fun fetchData() {
@@ -104,6 +108,7 @@ internal class MainScreenViewModel @Inject constructor(
                     textColorArgb = preferenceRepository.getTextColor(),
                     calendarColorAlpha = preferenceRepository.getCalendarColorAlpha(),
                     itemsCount = preferenceRepository.getItemsCount(),
+                    isShowAddButton = preferenceRepository.getShowAddButton(),
                 ),
                 calendars = preferenceRepository.getSelectedCalendars(),
             )

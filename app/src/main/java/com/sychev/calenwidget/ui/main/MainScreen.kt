@@ -3,7 +3,6 @@ package com.sychev.calenwidget.ui.main
 import android.Manifest
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
-import android.content.Context
 import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.compose.animation.AnimatedVisibility
@@ -33,6 +32,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -49,14 +49,11 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.glance.appwidget.GlanceAppWidgetManager
-import androidx.glance.appwidget.state.updateAppWidgetState
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.hilt.navigation.compose.hiltViewModel
-import com.sychev.calenwidget.widget.CalendarWidgetReceiver
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sychev.calenwidget.R
 import com.sychev.calenwidget.model.CalendarInfo
-import com.sychev.calenwidget.widget.CalendarWidget
+import com.sychev.calenwidget.widget.CalendarWidgetReceiver
 import kotlin.math.roundToInt
 
 @Composable
@@ -408,6 +405,25 @@ private fun WidgetSettings(
                     },
                     modifier = Modifier.fillMaxWidth()
                 )
+                Spacer(modifier = Modifier.height(16.dp))
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = stringResource(R.string.show_add_button),
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    Switch(
+                        checked = widgetParams.isShowAddButton,
+                        onCheckedChange = {
+                            onActions(
+                                MainScreenActions.UpdateShowAddButton(
+                                    !widgetParams.isShowAddButton,
+                                ),
+                            )
+                        }
+                    )
+                }
             }
         }
     }

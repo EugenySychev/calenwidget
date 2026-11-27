@@ -18,6 +18,7 @@ private const val KEY_SELECTED_CALENDARS = "selected_calendars"
 private const val KEY_BG_COLOR = "bg_color"
 private const val KEY_CALENDAR_COLOR_ALPHA = "calendar_color_alpha"
 private const val KEY_ITEMS_COUNT = "items_count"
+private const val KEY_SHOW_ADD_BUTTON = "show_add_button"
 
 class PreferenceRepositoryImpl @Inject constructor(
     @ApplicationContext
@@ -39,7 +40,7 @@ class PreferenceRepositoryImpl @Inject constructor(
     override fun getFontSize(): Int =
         context
             .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-            .getInt(KEY_FONT_SIZE, 12 )
+            .getInt(KEY_FONT_SIZE, 12)
 
     override fun setFontSize(size: Int) {
         context
@@ -52,7 +53,7 @@ class PreferenceRepositoryImpl @Inject constructor(
     override fun getCalendarColorAlpha(): Float =
         context
             .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-            .getFloat(KEY_CALENDAR_COLOR_ALPHA, 1f )
+            .getFloat(KEY_CALENDAR_COLOR_ALPHA, 1f)
 
     override fun setCalendarColorAlpha(alpha: Float) {
         context
@@ -61,6 +62,7 @@ class PreferenceRepositoryImpl @Inject constructor(
                 putFloat(KEY_CALENDAR_COLOR_ALPHA, alpha)
             }
     }
+
     override fun getTextColor(): Int =
         context
             .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -111,6 +113,20 @@ class PreferenceRepositoryImpl @Inject constructor(
             .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
             .edit {
                 putInt(KEY_ITEMS_COUNT, count)
+            }
+    }
+
+    override fun getShowAddButton(): Boolean {
+        return context
+            .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            .getBoolean(KEY_SHOW_ADD_BUTTON, true)
+    }
+
+    override fun setShowAddButton(value: Boolean) {
+        context
+            .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            .edit {
+                putBoolean(KEY_SHOW_ADD_BUTTON, value)
             }
     }
 }

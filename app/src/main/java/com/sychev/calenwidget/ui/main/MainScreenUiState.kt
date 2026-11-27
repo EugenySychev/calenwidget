@@ -9,6 +9,7 @@ data class WidgetParams(
     val textColorArgb: Int,
     val calendarColorAlpha: Float,
     val itemsCount: Int,
+    val isShowAddButton: Boolean,
 )
 
 internal data class MainActivityUiState(
@@ -20,5 +21,6 @@ internal data class MainActivityUiState(
         textColorArgb = 0,
         calendarColorAlpha = 0.5f,
         itemsCount = 10,
+        isShowAddButton = true,
     ),
 )

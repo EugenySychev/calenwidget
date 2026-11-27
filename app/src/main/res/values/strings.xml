@@ -20,4 +20,6 @@
     <string name="preview_event_4">13:22 – 14:22 - Team Drinking</string>
     <string name="show_items_count">Items count shown: %d</string>
     <string name="widget_pinned">Widget pinned!</string>
+    <string name="add_event_button">Add Event</string>
+    <string name="show_add_button">Show "+" button</string>
 </resources>
